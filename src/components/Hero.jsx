@@ -7,105 +7,104 @@ export default function Hero({ onOpenBooking }) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-br from-[#043629] via-[#064E3B] to-[#065F46] text-white"
+      className="relative overflow-hidden bg-gradient-to-b from-[#071A14] via-[#092920] to-[#064E3B] text-white"
     >
-      {/* Subtle decorative radial glow */}
+      {/* Subtle architectural grid & soft spotlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#10B981]/25 blur-3xl sm:h-96 sm:w-96"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(16,185,129,0.2),transparent_55%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#A3E635]/15 blur-3xl"
+        className="animate-gentle-glow pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#A3E635]/10 blur-3xl sm:h-96 sm:w-96"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-8 lg:py-20">
-        {/* Left Copy */}
-        <div className="animate-fade-in-up lg:col-span-6">
+      <div className="relative mx-auto max-w-7xl px-4 pb-9 pt-6 sm:px-6 sm:pb-14 sm:pt-10 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-16">
+        {/* Copy Column */}
+        <div className="lg:col-span-6">
           {/* Location Indicator */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#A3E635]/35 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#A3E635] backdrop-blur-sm sm:text-sm">
-            <MapPin className="h-3.5 w-3.5 shrink-0" />
+          <div className="animate-hero-1 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-xs font-semibold text-[#A3E635] backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#A3E635] animate-pulse" />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
             <span>{BUSINESS_CONFIG.city} • Two-Wheeler Rentals</span>
           </div>
 
-          <h1 className="font-display mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            {BUSINESS_CONFIG.tagline}
+          <h1 className="animate-hero-2 font-display mt-4 text-[34px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[56px]">
+            Your Ride.{' '}
+            <span className="text-[#A3E635]">Your Freedom.</span>
           </h1>
 
-          <p className="mt-4 max-w-xl text-lg font-medium text-emerald-100 sm:text-xl">
+          <p className="animate-hero-3 mt-2.5 text-base font-semibold text-emerald-100 sm:mt-3.5 sm:text-xl">
             {BUSINESS_CONFIG.subtitle}
           </p>
 
-          <p className="mt-3 max-w-lg text-sm leading-relaxed text-emerald-100/85 sm:text-base">
+          <p className="animate-hero-3 mt-2 max-w-lg text-[13px] leading-relaxed text-slate-300 sm:text-base">
             Motorcycles and gearless scooters inspected at our own{' '}
             <span className="font-semibold text-white">{BUSINESS_CONFIG.garageName}</span>{' '}
-            for everyday commutes, college rides, and weekend getaways around Coimbatore.
+            for city commutes, college travel, and rides around Coimbatore.
           </p>
 
-          {/* CTAs */}
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          {/* CTAs - Side by side even on mobile? Compact clean stack on narrow phones, row on >=380px */}
+          <div className="animate-hero-4 mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:items-center sm:gap-3.5">
             <a
               href="#bikes"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#A3E635] px-6 py-3.5 text-sm font-bold text-[#064E3B] shadow-lg shadow-black/20 transition hover:bg-[#bef264] active:scale-[0.99] sm:text-base"
+              className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-[#A3E635] px-5 py-3.5 text-sm font-bold text-[#071A14] shadow-lg shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#bef264] active:scale-[0.99] sm:rounded-full sm:px-7 sm:text-base"
             >
               <span>Explore Bikes</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
 
             <button
               type="button"
               onClick={() => onOpenBooking()}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 active:scale-[0.99] sm:text-base cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:bg-white/15 active:scale-[0.99] sm:rounded-full sm:px-7 sm:text-base cursor-pointer"
             >
               <WhatsAppIcon className="h-4 w-4 text-[#A3E635]" />
               <span>Book on WhatsApp</span>
             </button>
           </div>
 
-          {/* Factual Key Pillars (No fake stats) */}
-          <div className="mt-8 grid grid-cols-2 gap-3 border-t border-white/15 pt-6 sm:flex sm:flex-wrap sm:gap-6">
-            <div className="flex items-center gap-2.5 text-xs font-medium text-emerald-50 sm:text-sm">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#10B981]/25 text-[#A3E635]">
-                <Wrench className="h-4 w-4" />
-              </div>
-              <span>Own Auto Garage Support</span>
+          {/* Crisp Compact Feature Strip */}
+          <div className="animate-hero-4 mt-5 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4 sm:mt-8 sm:flex sm:gap-7 sm:pt-5">
+            <div className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-xs font-medium text-slate-200 sm:bg-transparent sm:p-0 sm:text-sm">
+              <Wrench className="h-4 w-4 shrink-0 text-[#A3E635]" />
+              <span>Own Auto Garage</span>
             </div>
-            <div className="flex items-center gap-2.5 text-xs font-medium text-emerald-50 sm:text-sm">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#10B981]/25 text-[#A3E635]">
-                <ShieldCheck className="h-4 w-4" />
-              </div>
+            <div className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-xs font-medium text-slate-200 sm:bg-transparent sm:p-0 sm:text-sm">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#10B981]" />
               <span>Daily / Weekly / Monthly</span>
             </div>
           </div>
         </div>
 
-        {/* Right Hero Bike Visual */}
-        <div className="mt-8 lg:col-span-6 lg:mt-0">
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-emerald-950/40 p-2 shadow-2xl">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+        {/* Clean Framed Hero Photo Column (No overlays covering the bike!) */}
+        <div className="animate-hero-media mt-6 lg:col-span-6 lg:mt-0">
+          <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#04120E]/90 p-2 shadow-2xl">
+            <div className="aspect-[16/11] w-full overflow-hidden rounded-2xl sm:aspect-[4/3]">
               <img
                 src={FEATURED_IMAGES.heroMain.src}
                 alt={FEATURED_IMAGES.heroMain.alt}
-                className="h-full w-full object-cover object-center transition duration-700 hover:scale-[1.03]"
+                className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                 loading="eager"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#043629]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2 sm:bottom-4 sm:left-4 sm:right-4">
-                <div className="rounded-xl bg-[#043629]/85 px-3.5 py-2 backdrop-blur-md border border-white/15">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A3E635]">
-                    Actual Fleet Photo
-                  </p>
-                  <p className="text-sm font-bold text-white">
-                    Bikes &amp; Scooters Ready in Coimbatore
-                  </p>
-                </div>
-                <a
-                  href="#garage"
-                  className="rounded-full bg-[#10B981] px-3 py-1.5 text-xs font-bold text-white shadow-md transition hover:bg-[#059669]"
-                >
-                  Garage Inspected
-                </a>
+            </div>
+
+            {/* Clean Footer Bar Under Image so Bike Stays 100% Unobstructed */}
+            <div className="mt-2 flex items-center justify-between gap-3 rounded-2xl bg-white/5 px-3.5 py-2.5">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#A3E635]">
+                  Coimbatore Fleet
+                </p>
+                <p className="text-xs font-semibold text-white sm:text-sm">
+                  Bikes &amp; Scooters Ready for Pickup
+                </p>
               </div>
+              <a
+                href="#garage"
+                className="shrink-0 rounded-full bg-[#10B981]/20 px-3 py-1.5 text-[11px] font-bold text-[#A3E635] ring-1 ring-[#10B981]/40 transition hover:bg-[#10B981] hover:text-white"
+              >
+                Garage Checked
+              </a>
             </div>
           </div>
         </div>
